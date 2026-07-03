@@ -1,0 +1,8 @@
+streamlit>=1.44
+chromadb>=1.0
+pypdf>=5.0
+requests>=2.31
+beautifulsoup4>=4.12
+anthropic>=0.49
+keyring>=25.0
+pywebview>=5.0

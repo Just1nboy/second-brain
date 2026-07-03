@@ -1,0 +1,64 @@
+{
+  "documents": [
+    {
+      "title": "Budgeting basics",
+      "text": "A good rule of thumb for saving money is the 50/30/20 rule: spend 50% of income on needs, 30% on wants, and put 20% into savings. Automating a transfer to a savings account on payday makes saving painless because you never see the money in your checking account.\n\nAn emergency fund should cover three to six months of essential expenses. Keep it in a high-yield savings account, not invested, so it is available immediately when something breaks."
+    },
+    {
+      "title": "Gradient descent notes",
+      "text": "Gradient descent minimizes a loss function by repeatedly stepping in the direction of the negative gradient. The learning rate controls the step size: too large and training diverges, oscillating or exploding; too small and convergence is painfully slow.\n\nStochastic gradient descent (SGD) uses minibatches instead of the full dataset, trading gradient accuracy for much cheaper updates. Momentum and Adam smooth the updates and usually converge faster in practice."
+    },
+    {
+      "title": "CS502 final project brief",
+      "text": "Professor Lee said the final project deadline is December 12, submitted via the course portal. Late submissions lose 10% of the grade per day, with no submissions accepted after five days.\n\nProjects are done in groups of three. The proposal is due November 3 and must include a dataset description, a baseline, and an evaluation plan."
+    },
+    {
+      "title": "Postgres maintenance runbook",
+      "text": "Run VACUUM ANALYZE after bulk deletes or large batch updates in PostgreSQL so the planner has fresh statistics and dead tuples are reclaimed. Autovacuum handles routine cases, but big one-off operations deserve a manual pass.\n\nCheck pg_stat_user_tables for dead tuple counts, and use REINDEX CONCURRENTLY when an index has bloated. Slow queries are usually diagnosed with EXPLAIN ANALYZE before touching any settings."
+    },
+    {
+      "title": "HTTP client retry policy",
+      "text": "When an API responds with HTTP 429 Too Many Requests, the client must back off. Honor the Retry-After header when present; otherwise use exponential backoff with jitter, doubling the wait after each failure up to a cap.\n\nOnly retry idempotent requests automatically. Retrying a non-idempotent POST can duplicate side effects, so those need an idempotency key or manual confirmation."
+    },
+    {
+      "title": "Sourdough starter log",
+      "text": "Feed the sourdough starter at a 1:1:1 ratio of starter, flour, and water by weight, once a day at room temperature or weekly from the fridge. A healthy starter doubles within four to six hours of feeding and smells pleasantly sour, not like acetone.\n\nFor the main dough I keep hydration at 75% and let bulk fermentation run until the dough grows by half, usually four hours at 24°C."
+    },
+    {
+      "title": "Kubernetes debugging cheatsheet",
+      "text": "A pod stuck in CrashLoopBackOff is restarting repeatedly: check `kubectl describe pod` for events and `kubectl logs --previous` for the crash output. Exit code 137 means the container was OOMKilled - the process exceeded its memory limit and the kernel killed it.\n\nFor pending pods, look at scheduling events: insufficient CPU, unbound PersistentVolumeClaims, or node taints are the usual suspects."
+    },
+    {
+      "title": "Q3 marketing sync notes",
+      "text": "Q3 targets from the marketing sync: customer acquisition cost (CAC) must come down to $42, and monthly churn is currently 3.1%, which is above the 2.5% goal. Paid social is the worst-performing channel and gets its budget cut by a third.\n\nThe campaign codenamed Aurora launches October 6 with the new landing pages; email sequences ship a week earlier."
+    },
+    {
+      "title": "Home network setup",
+      "text": "The router admin page is at 192.168.1.1; the guest network is isolated on its own VLAN. WireGuard runs on the home server on UDP port 51820, and the config files live in /etc/wireguard.\n\nDNS goes through the Pi-hole at 192.168.1.53, which blocks ads network-wide. If a device bypasses it with hardcoded DNS, force it back with a firewall redirect rule."
+    },
+    {
+      "title": "Thinking, Fast and Slow - reading notes",
+      "text": "Kahneman's System 1 is fast, automatic, and intuitive; System 2 is slow, deliberate, and lazy. Most judgment errors come from System 1 answering an easier question than the one asked.\n\nAnchoring makes any number you see first drag your estimate toward it, even when the anchor is obviously irrelevant. Loss aversion means losses hurt roughly twice as much as equivalent gains feel good, which explains a lot of bad risk decisions."
+    }
+  ],
+  "questions": [
+    {"question": "How should I split my income between spending and saving?", "expected": ["Budgeting basics"], "type": "paraphrase"},
+    {"question": "How long should my rainy-day fund be able to keep me afloat?", "expected": ["Budgeting basics"], "type": "paraphrase"},
+    {"question": "Why does model training blow up when the step size is too big?", "expected": ["Gradient descent notes"], "type": "paraphrase"},
+    {"question": "What happens if I hand in the class project late?", "expected": ["CS502 final project brief"], "type": "paraphrase"},
+    {"question": "How do I keep my bread starter healthy?", "expected": ["Sourdough starter log"], "type": "paraphrase"},
+    {"question": "Why did my container keep restarting over and over?", "expected": ["Kubernetes debugging cheatsheet"], "type": "paraphrase"},
+    {"question": "What mental shortcuts make people bad at judging risk?", "expected": ["Thinking, Fast and Slow - reading notes"], "type": "paraphrase"},
+    {"question": "How much does it cost us to acquire a customer?", "expected": ["Q3 marketing sync notes"], "type": "paraphrase"},
+    {"question": "What does HTTP 429 mean and how should the client react?", "expected": ["HTTP client retry policy"], "type": "keyword"},
+    {"question": "When should I run VACUUM ANALYZE?", "expected": ["Postgres maintenance runbook"], "type": "keyword"},
+    {"question": "What does exit code 137 mean?", "expected": ["Kubernetes debugging cheatsheet"], "type": "keyword"},
+    {"question": "What port does WireGuard listen on?", "expected": ["Home network setup"], "type": "keyword"},
+    {"question": "When does campaign Aurora launch?", "expected": ["Q3 marketing sync notes"], "type": "keyword"},
+    {"question": "What did Professor Lee say about the deadline?", "expected": ["CS502 final project brief"], "type": "keyword"},
+    {"question": "What is the feeding ratio for the starter?", "expected": ["Sourdough starter log"], "type": "keyword"},
+    {"question": "What IP address is the router admin page on?", "expected": ["Home network setup"], "type": "keyword"},
+    {"question": "What deadlines or launch dates do I have coming up?", "expected": ["CS502 final project brief", "Q3 marketing sync notes"], "type": "paraphrase"},
+    {"question": "How do I figure out why something in my infrastructure is slow or crashing?", "expected": ["Postgres maintenance runbook", "Kubernetes debugging cheatsheet"], "type": "paraphrase"}
+  ]
+}

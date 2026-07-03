@@ -1,0 +1,3 @@
+# Everything the unit tests need. The vector store is stubbed/lazy-imported,
+# so CI does not install chromadb, streamlit, or the desktop stack.
+pytest>=8.0

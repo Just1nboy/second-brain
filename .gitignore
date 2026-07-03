@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# Runtime data (SQLite DB, Chroma index, uploads)
+data/
+.eval-cache/
+scripts/eval_results.md
+
+# Local secrets / env
+.env
+.streamlit/secrets.toml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.claude/
